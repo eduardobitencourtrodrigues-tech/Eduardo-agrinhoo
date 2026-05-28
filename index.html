@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoAgro | Agricultura Sustentável</title>
+    <style>
+        /* --- CSS (Estilização) --- */
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #81c784;
+            --dark-color: #1b5e20;
+            --light-color: #f1f8e9;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Seção Hero (Banner) */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* Conteúdo Principal */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 80px; /* Evita que o topo suma sob o menu fixo */
+        }
+
+        h2 {
+            color: var(--dark-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        /* Cards de Pilares */
+        .grid-pilares {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Calculadora Interativa */
+        .calc-container {
+            background-color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--dark-color);
+        }
+
+        .resultado {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .resultado.sucesso {
+            background-color: #e8f5e9;
+            color: var(--dark-color);
+            border: 1px solid var(--secondary-color);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 1rem;
+            }
+            nav ul li {
+                margin: 0 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">🌿 EcoAgro</div>
+            <ul>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#calculadora">Simulador</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Cultivando o Futuro</h1>
+        <p>A agricultura sustentável equilibra a produção de alimentos com a preservação da biodiversidade e dos recursos do nosso planeta.</p>
+    </div>
+
+    <main>
+        
+        <section id="sobre">
+            <h2>O que é Agricultura Sustentável?</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+                É um modelo de produção agrícola que garante a segurança alimentar das gerações presentes e futuras, minimizando os impactos ambientais, promovendo a justiça social e garantindo a viabilidade econômica dos produtores.
+            </p>
+        </section>
+
+        <section id="pilares">
+            <h2>Práticas Fundamentais</h2>
+            <div class="grid-pilares">
+                <div class="card">
+                    <h3>Rotação de Culturas</h3>
+                    <p>Alternar diferentes espécies de plantas na mesma área melhora a saúde do solo, quebra o ciclo de pragas e reduz a dependência de fertilizantes químicos.</p>
+                </div>
+                <div class="card">
+                    <h3>Gestão de Água</h3>
+                    <p>O uso de sistemas como a irrigação por gotejamento evita o desperdício, aplicando a quantidade exata de água que a planta necessita direto nas raízes.</p>
+                </div>
+                <div class="card">
+                    <h3>Adubação Verde</h3>
+                    <p>Utilização de plantas (como leguminosas) que cobrem e nutrem o solo naturalmente, enriquecendo-o com nitrogênio capturado do ar.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculadora">
+            <h2>Simulador de Impacto Verde</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem;">Descubra o nível de sustentabilidade do manejo da sua terra com base na sua principal fonte de energia e manejo.</p>
+            
+            <div class="calc-container">
+                <div class="form-group">
+                    <label for="energia">Fonte de Energia Principal:</label>
+                    <select id="energia">
+                        <option value="solar">Solar / Renovável</option>
+                        <option value="rede">Rede Elétrica Comum</option>
+                        <option value="diesel">Gerador a Diesel</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="agua">Técnica de Irrigação:</label>
+                    <select id="agua">
+                        <option value="gotejamento">Gotejamento (Eficiente)</option>
+                        <option value="aspersao">Aspersão Comum</option>
+                        <option value="manual">Manual / Sem controle</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="defensivos">Uso de Defensivos:</label>
+                    <select id="defensivos">
+                        <option value="organico">Biológicos / Orgânicos</option>
+                        <option value="misto">Manejo Integrado (Misto)</option>
+                        <option value="quimico">Químicos Tradicionais</option>
+                    </select>
+                </div>
+
+                <button onclick="calcularSustentabilidade()">Analisar Sustentabilidade</button>
+
+                <div id="resultado" class="resultado sucesso"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EcoAgro - Desenvolvido para um planeta mais verde.</p>
+    </footer>
+
+    <script>
+        function calcularSustentabilidade() {
+            // Captura os valores selecionados no formulário
+            const energia = document.getElementById('energia').value;
+            const agua = document.getElementById('agua').value;
+            const defensivos = document.getElementById('defensivos').value;
+            
+            let pontuacao = 0;
+
+            // Lógica de pontuação para Energia
+            if (energia === 'solar') pontuacao += 3;
+            else if (energia === 'rede') pontuacao += 2;
+            else if (energia === 'diesel') pontuacao += 0;
+
+            // Lógica de pontuação para Água
+            if (agua === 'gotejamento') pontuacao += 3;
+            else if (agua === 'aspersao') pontuacao += 2;
+            else if (agua === 'manual') pontuacao += 1;
+
+            // Lógica de pontuação para Defensivos
+            if (defensivos === 'organico') pontuacao += 3;
+            else if (defensivos === 'misto') pontuacao += 2;
+            else if (defensivos === 'quimico') pontuacao += 0;
+
+            // Determinar a mensagem de feedback com base nos pontos
+            let mensagem = "";
+            let corFundo = "";
+            let corTexto = "";
+
+            if (pontuacao >= 8) {
+                mensagem = "🌱 Excelente! Suas práticas são altamente sustentáveis. Continue liderando pelo exemplo!";
+                corFundo = "#e8f5e9"; // Verde claro
+                corTexto = "#1b5e20";
+            } else if (pontuacao >= 5) {
+                mensagem = "🌾 Bom caminho! Você já adota práticas sustentáveis, mas ainda há espaço para melhorias em eficiência.";
+                corFundo = "#fff3e0"; // Laranja/Amarelo claro
+                corTexto = "#e65100";
+            } else {
+                mensagem = "⚠️ Alerta de Impacto! Seu manejo atual consome muitos recursos. Considere migrar para tecnologias mais limpas.";
+                corFundo = "#ffebee"; // Vermelho claro
+                corTexto = "#b71c1c";
+            }
+
+            // Exibir o resultado na tela alterando o estilo dinamicamente
+            const divResultado = document.getElementById('resultado');
+            divResultado.innerHTML = mensagem;
+            divResultado.style.backgroundColor = corFundo;
+            divResultado.style.color = corTexto;
+            divResultado.style.border = `1px solid ${corTexto}`;
+            divResultado.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
